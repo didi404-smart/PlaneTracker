@@ -3,7 +3,7 @@ import time
 from requests import RequestException
 
 from src.aeroplane import Aeroplane
-from src.base_api import BaseAPI
+from src.api import BaseAPI
 
 
 class DataCollector:

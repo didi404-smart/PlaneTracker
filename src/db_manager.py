@@ -60,7 +60,7 @@ class DBManager:
 
     def get_aeroplanes_with_keyword(self, keyword: str) -> list[dict]:
         """Возвращает самолёты, в которых есть переданные символы"""
-        keyword = keyword.strip()
+        keyword = keyword.strip() or "ACA"
         if not keyword:
             raise ValueError("Ключевое слово не может быть пустым")
         keyword = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
