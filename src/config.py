@@ -3,6 +3,7 @@ from pathlib import Path
 
 DEFAULT_INI = Path(__file__).resolve().parent.parent / "database.ini"
 
+
 def config(filename: str | Path = DEFAULT_INI, section: str = "postgresql") -> dict:
     """Читает параметры подключения к PostgreSQL из ini-файла. Возвращает словарь"""
     parser = ConfigParser()
