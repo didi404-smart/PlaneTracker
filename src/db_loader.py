@@ -1,7 +1,8 @@
+import psycopg2
 from psycopg2.extras import execute_values
 
 from src.config import config
-import psycopg2
+
 
 class DBLoader:
     """Сохраняет данные о странах и самолётах в БД"""
@@ -25,22 +26,23 @@ class DBLoader:
                 west = EXCLUDED.west, east = EXCLUDED.east
             RETURNING id
             """,
-            (country["name"], south, north, west, east)
+            (country["name"], south, north, west, east),
         )
         return cur.fetchone()[0]
 
     @staticmethod
     def save_aeroplanes(cur, country_id: int, planes: list) -> None:
         """Заменяет самолёты страны на актуальный список (снимок в текущий момент)"""
-        cur.execute("DELETE FROM aeroplanes WHERE country_id = %s", (country_id, ))
+        cur.execute("DELETE FROM aeroplanes WHERE country_id = %s", (country_id,))
         rows = {
-            p.icao24: (country_id, p.icao24, p.callsign, p.origin_country, p.speed, p.altitude, p.on_ground) for p in planes
+            p.icao24: (country_id, p.icao24, p.callsign, p.origin_country, p.speed, p.altitude, p.on_ground)
+            for p in planes
         }
         if rows:
             execute_values(
                 cur,
                 "INSERT INTO aeroplanes (country_id, icao24, callsign, origin_country, speed, altitude, on_ground) VALUES %s",
-                list(rows.values())
+                list(rows.values()),
             )
 
     def save(self, data: list[dict]) -> None:

@@ -2,11 +2,13 @@ import time
 
 from requests import RequestException
 
-from src.base_api import BaseAPI
 from src.aeroplane import Aeroplane
+from src.base_api import BaseAPI
+
 
 class DataCollector:
     """Собирает границы стран + самолёты в воздушном пространстве"""
+
     geo_api: BaseAPI
     aeroplane_api: BaseAPI
 
@@ -23,7 +25,7 @@ class DataCollector:
         for state in states or []:
             try:
                 planes.append(Aeroplane.plane_from_opensky(state))
-            except (ValueError, TypeError):
+            except ValueError, TypeError:
                 continue
         return planes
 
