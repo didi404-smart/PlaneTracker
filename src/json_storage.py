@@ -13,12 +13,6 @@ class JSONStorage(BaseStorage):
     def __init__(self, filepath: str) -> None:
         self.filepath = filepath
 
-    def connect(self) -> None:
-        pass
-
-    def close(self) -> None:
-        pass
-
     def read(self) -> list[dict]:
         """Читает JSON"""
         try:
