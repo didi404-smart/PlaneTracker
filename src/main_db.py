@@ -1,9 +1,9 @@
 from psycopg2 import OperationalError
 
-from src.countries import COUNTRIES
-from src.db_init import DBInitializer
-from src.data_collector import DataCollector
 from src.api import NominatimAPI, OpenSkyAPI
+from src.countries import COUNTRIES
+from src.data_collector import DataCollector
+from src.db_init import DBInitializer
 from src.db_loader import DBLoader
 from src.db_manager import DBManager
 
@@ -19,9 +19,11 @@ def fill_database():
     DBLoader().save(data)
     print(f"Сохранено стран: {len(data)}")
 
+
 def format_plane(plane: dict) -> str:
     """Превращает словарь-самолет в понятную строку"""
-    return f"{plane['callsign']} (над {plane['airspace_country']}, страна регистрации: {plane['origin_country']}): {plane['speed']} м/с, {plane['altitude']} \n"
+    return (f"{plane['callsign']} (над {plane['airspace_country']}, "
+            f"страна регистрации: {plane['origin_country']}): {plane['speed']} м/с, {plane['altitude']} \n")
 
 
 def show_report(manager: DBManager, keyword: str) -> None:
@@ -50,6 +52,7 @@ def main() -> None:
         return
     keyword = input("Введите часть позывного для поиска: \n").strip()
     show_report(DBManager(), keyword)
+
 
 if __name__ == "__main__":
     main()
