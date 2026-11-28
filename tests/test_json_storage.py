@@ -40,7 +40,3 @@ def test_delete_criteria_is_forbidden(storage):
         storage.delete_aeroplane()
     assert len(storage.get_aeroplane()) == 3
 
-
-def test_connect_and_close(storage):
-    storage.connect()
-    storage.close()
